@@ -1,0 +1,14 @@
+# dependencias (regenerar con: npm install ws)
+**/node_modules/
+
+# backups y temporales
+*.bak
+*.bak-*
+.DS_Store
+__pycache__/
+*.pyc
+
+# datos locales de runtime (viven en ~/.claude/streamdeck, no en el repo)
+metrics.json
+usage.json
+projects.json

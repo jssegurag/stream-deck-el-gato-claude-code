@@ -1,0 +1,259 @@
+{
+  "UUID": "com.claudecat.claudecode",
+  "SDKVersion": 2,
+  "Author": "Claude Code Dashboard",
+  "Name": "Claude Code",
+  "Description": "Muestra en vivo las métricas de tu sesión de Claude Code (contexto, costo, tiempo, rate limits) con la mascota Clawd.",
+  "Category": "Claude Code",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "URL": "https://code.claude.com",
+  "Version": "1.0.0.0",
+  "CodePath": "claude-metrics",
+  "OS": [
+    { "Platform": "mac", "MinimumVersion": "10.15" }
+  ],
+  "Software": { "MinimumVersion": "6.5" },
+  "Actions": [
+    {
+      "UUID": "com.claudecat.claudecode.brand",
+      "Name": "Modelo",
+      "Tooltip": "Modelo actual de Claude Code",
+      "Icon": "icons/brand",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "states/brand" }]
+    },
+    {
+      "UUID": "com.claudecat.claudecode.context",
+      "Name": "Contexto",
+      "Tooltip": "Uso de la ventana de contexto (%)",
+      "Icon": "icons/context",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "states/context" }]
+    },
+    {
+      "UUID": "com.claudecat.claudecode.cost",
+      "Name": "Costo",
+      "Tooltip": "Costo estimado de la sesión (USD)",
+      "Icon": "icons/cost",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "states/cost" }]
+    },
+    {
+      "UUID": "com.claudecat.claudecode.session",
+      "Name": "Sesión",
+      "Tooltip": "Tiempo transcurrido de la sesión",
+      "Icon": "icons/session",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "states/session" }]
+    },
+    {
+      "UUID": "com.claudecat.claudecode.rate5h",
+      "Name": "Límite 5h",
+      "Tooltip": "Uso del rate limit de 5 horas (%)",
+      "Icon": "icons/rate5h",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "states/rate5h" }]
+    },
+    {
+      "UUID": "com.claudecat.claudecode.rate7d",
+      "Name": "Límite 7d",
+      "Tooltip": "Uso del rate limit de 7 días (%)",
+      "Icon": "icons/rate7d",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "states/rate7d" }]
+    },
+    {
+      "UUID": "com.claudecat.claudecode.lines",
+      "Name": "Líneas",
+      "Tooltip": "Líneas de código añadidas / eliminadas",
+      "Icon": "icons/lines",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "states/lines" }]
+    },
+    {
+      "UUID": "com.claudecat.claudecode.status",
+      "Name": "Estado",
+      "Tooltip": "Estado de la sesión y nivel de esfuerzo",
+      "Icon": "icons/status",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "states/status" }]
+    },
+    {
+      "UUID": "com.claudecat.claudecode.usage_today",
+      "Name": "Consumo · Hoy",
+      "Tooltip": "Costo estimado de hoy (todas las sesiones)",
+      "Icon": "icons/rate5h",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "states/rate5h" }]
+    },
+    {
+      "UUID": "com.claudecat.claudecode.usage_month",
+      "Name": "Consumo · Mes",
+      "Tooltip": "Costo estimado del mes en curso (todas las sesiones)",
+      "Icon": "icons/rate7d",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "states/rate7d" }]
+    },
+    {
+      "UUID": "com.claudecat.claudecode.usage_30d",
+      "Name": "Consumo · 30 días",
+      "Tooltip": "Costo estimado de los últimos 30 días",
+      "Icon": "icons/lines",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "states/lines" }]
+    },
+    {
+      "UUID": "com.claudecat.claudecode.usage_total",
+      "Name": "Consumo · Histórico",
+      "Tooltip": "Costo estimado histórico (todas las sesiones locales)",
+      "Icon": "icons/brand",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "states/brand" }]
+    },
+    {
+      "UUID": "com.claudecat.claudecode.usage_model1",
+      "Name": "Consumo · Modelo 1",
+      "Tooltip": "Modelo con más consumo",
+      "Icon": "icons/cost",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "states/cost" }]
+    },
+    {
+      "UUID": "com.claudecat.claudecode.usage_model2",
+      "Name": "Consumo · Modelo 2",
+      "Tooltip": "Segundo modelo con más consumo",
+      "Icon": "icons/cost",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "states/cost" }]
+    },
+    {
+      "UUID": "com.claudecat.claudecode.usage_model3",
+      "Name": "Consumo · Modelo 3",
+      "Tooltip": "Tercer modelo con más consumo",
+      "Icon": "icons/cost",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "states/cost" }]
+    },
+    {
+      "UUID": "com.claudecat.claudecode.usage_updated",
+      "Name": "Consumo · Actualizado",
+      "Tooltip": "Cuándo se recalculó el consumo total",
+      "Icon": "icons/session",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "states/session" }]
+    },
+    {
+      "UUID": "com.claudecat.claudecode.enc_context",
+      "Name": "Táctil · Contexto",
+      "Tooltip": "Pantalla táctil: uso de contexto. Pulsar el dial recalcula el consumo.",
+      "Icon": "icons/context",
+      "Controllers": ["Encoder"],
+      "Encoder": {
+        "layout": "layouts/segment.json",
+        "TriggerDescription": { "Push": "Recalcular consumo", "Touch": "Recalcular consumo" }
+      },
+      "States": [{ "Image": "states/context" }]
+    },
+    {
+      "UUID": "com.claudecat.claudecode.enc_cost",
+      "Name": "Táctil · Sesión $",
+      "Tooltip": "Pantalla táctil: costo de la sesión. Pulsar el dial recalcula el consumo.",
+      "Icon": "icons/cost",
+      "Controllers": ["Encoder"],
+      "Encoder": {
+        "layout": "layouts/segment.json",
+        "TriggerDescription": { "Push": "Recalcular consumo", "Touch": "Recalcular consumo" }
+      },
+      "States": [{ "Image": "states/cost" }]
+    },
+    {
+      "UUID": "com.claudecat.claudecode.enc_today",
+      "Name": "Táctil · Hoy $",
+      "Tooltip": "Pantalla táctil: consumo de hoy. Pulsar el dial recalcula el consumo.",
+      "Icon": "icons/rate5h",
+      "Controllers": ["Encoder"],
+      "Encoder": {
+        "layout": "layouts/segment.json",
+        "TriggerDescription": { "Push": "Recalcular consumo", "Touch": "Recalcular consumo" }
+      },
+      "States": [{ "Image": "states/rate5h" }]
+    },
+    {
+      "UUID": "com.claudecat.claudecode.enc_month",
+      "Name": "Táctil · Mes $",
+      "Tooltip": "Pantalla táctil: consumo del mes. Pulsar el dial recalcula el consumo.",
+      "Icon": "icons/rate7d",
+      "Controllers": ["Encoder"],
+      "Encoder": {
+        "layout": "layouts/segment.json",
+        "TriggerDescription": { "Push": "Recalcular consumo", "Touch": "Recalcular consumo" }
+      },
+      "States": [{ "Image": "states/rate7d" }]
+    },
+    {
+      "UUID": "com.claudecat.claudecode.tel_cache",
+      "Name": "Geek · Caché %",
+      "Tooltip": "% de aciertos de caché de la última llamada (más caché = más barato)",
+      "Icon": "icons/context",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "states/context" }]
+    },
+    {
+      "UUID": "com.claudecat.claudecode.tel_costhr",
+      "Name": "Geek · Coste/hora",
+      "Tooltip": "Costo estimado por hora de la sesión actual",
+      "Icon": "icons/cost",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "states/cost" }]
+    },
+    {
+      "UUID": "com.claudecat.claudecode.tel_reset5h",
+      "Name": "Geek · Reset 5h",
+      "Tooltip": "Cuenta regresiva para el reinicio del límite de 5 horas",
+      "Icon": "icons/rate5h",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "states/rate5h" }]
+    },
+    {
+      "UUID": "com.claudecat.claudecode.tel_reset7d",
+      "Name": "Geek · Reset 7d",
+      "Tooltip": "Cuenta regresiva para el reinicio del límite semanal",
+      "Icon": "icons/rate7d",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "states/rate7d" }]
+    },
+    {
+      "UUID": "com.claudecat.claudecode.proj1",
+      "Name": "Geek · Proyecto 1",
+      "Tooltip": "Abre en VSCode tu proyecto más reciente",
+      "Icon": "icons/brand",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "states/brand" }]
+    },
+    {
+      "UUID": "com.claudecat.claudecode.proj2",
+      "Name": "Geek · Proyecto 2",
+      "Tooltip": "Abre en VSCode tu 2º proyecto más reciente",
+      "Icon": "icons/brand",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "states/brand" }]
+    },
+    {
+      "UUID": "com.claudecat.claudecode.proj3",
+      "Name": "Geek · Proyecto 3",
+      "Tooltip": "Abre en VSCode tu 3º proyecto más reciente",
+      "Icon": "icons/brand",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "states/brand" }]
+    },
+    {
+      "UUID": "com.claudecat.claudecode.proj4",
+      "Name": "Geek · Proyecto 4",
+      "Tooltip": "Abre en VSCode tu 4º proyecto más reciente",
+      "Icon": "icons/brand",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "states/brand" }]
+    }
+  ]
+}

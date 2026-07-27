@@ -1,0 +1,31 @@
+#!/bin/bash
+# Launcher del plugin. Stream Deck lo ejecuta con:
+#   claude-metrics -port N -pluginUUID X -registerEvent E -info {json}
+# Localiza un Node reciente (WebSocket global / ws) y arranca plugin.js.
+DIR="$(cd "$(dirname "$0")" && pwd)"
+LOG="$HOME/.claude/streamdeck/plugin.log"
+mkdir -p "$(dirname "$LOG")"
+
+find_node() {
+  # 1) node en el PATH
+  if command -v node >/dev/null 2>&1; then command -v node; return; fi
+  # 2) nvm: preferir la versión más alta (v22, v21, v20...)
+  if [ -d "$HOME/.nvm/versions/node" ]; then
+    local n
+    n="$(ls -d "$HOME/.nvm/versions/node"/v* 2>/dev/null | sort -Vr | head -1)/bin/node"
+    [ -x "$n" ] && { echo "$n"; return; }
+  fi
+  # 3) rutas comunes
+  for c in /opt/homebrew/bin/node /usr/local/bin/node /usr/bin/node; do
+    [ -x "$c" ] && { echo "$c"; return; }
+  done
+}
+
+NODE="$(find_node)"
+if [ -z "$NODE" ] || [ ! -x "$NODE" ]; then
+  echo "[$(date)] FATAL: no encontré Node ejecutable" >> "$LOG"
+  exit 1
+fi
+
+echo "[$(date)] launcher: NODE=$NODE args=$*" >> "$LOG"
+exec "$NODE" "$DIR/plugin.js" "$@" 2>>"$LOG"
